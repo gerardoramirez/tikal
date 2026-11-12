@@ -28,6 +28,7 @@ FEATURE_SKILLS = {
     "tikal-refactor": "refactoring",
     "tikal-benchmark": "benchmarking",
     "tikal-prose": "prose",
+    "tikal-ui": "ui",
 }
 
 

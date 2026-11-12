@@ -24,11 +24,11 @@ Calling a process does not replace the router. A project that already uses the r
 python3 ai-coding-tools/scripts/resolve_process.py code-review
 ```
 
-On-demand ids, also shipped as skills: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`.
+On-demand ids, also shipped as skills: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`.
 
 Callable by id, and not installed as skills: `design-principles`, `rules-of-engagement`, `programmer-mindset`, `htdd-gate`. A project that uses the router already loads the first three.
 
-`code-review` also prints `design-principles.md` and `stacks/<type>/review.md` for the project’s expanded types. `astro` includes TypeScript, then Astro. Types come from the project (`--root`, or the current directory). No config and no inferred types prints `stacks: none` and does not open every stack.
+`code-review` also prints `design-principles.md` and `stacks/<type>/review.md` for the project’s expanded types. `astro` includes TypeScript, then Astro. Types come from the project (`--root`, or the current directory). No config and no inferred types prints `stacks: none` and does not open every stack. `ui` also prints `prose.md`, because interface copy follows that process.
 
 ## Linking skills
 

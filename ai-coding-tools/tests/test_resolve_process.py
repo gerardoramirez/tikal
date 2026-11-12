@@ -27,6 +27,7 @@ def _toolkit(root: Path) -> Path:
         "refactoring.md",
         "benchmarking.md",
         "prose.md",
+        "ui.md",
         "rules-of-engagement.md",
         "programmer-mindset.md",
         "htdd-gate.md",
@@ -210,6 +211,15 @@ class ResolveProcessTests(unittest.TestCase):
 
         self.assertEqual(caught.exception.exit_code, 1)
         self.assertIn("git.md", str(caught.exception))
+
+    def test_resolve_process__ui__includes_prose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            toolkit = _toolkit(project)
+            result = _lookup("ui", project)
+
+        relative = [path.relative_to(toolkit).as_posix() for path in result["read"]]
+        self.assertEqual(relative, ["processes/ui.md", "processes/prose.md"])
 
     def test_resolve_process__code_review_astro__includes_design_principles_and_expanded_reviews(self):
         with tempfile.TemporaryDirectory() as tmp:

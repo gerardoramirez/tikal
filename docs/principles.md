@@ -15,7 +15,7 @@ agent entrypoints (thin)
                             ├── processes/design-principles.md     how we shape modules
                             └── stacks/<type>/                     if listed
 
-optional: refactoring.md, benchmarking.md, git.md, code-review.md, prose.md
+optional: refactoring.md, benchmarking.md, git.md, code-review.md, prose.md, ui.md
 ```
 
 `rules-of-engagement.md` covers collaboration, naming, comments, tests, errors, and plans. `programmer-mindset.md` covers the stance the programmer takes toward a task. `design-principles.md` covers complexity, modules, interfaces, and change. Each one states its job. None of them restates the others.

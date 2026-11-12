@@ -96,6 +96,14 @@ When a draft is user-facing prose, flag the mechanical tells. The script does no
 python3 ai-coding-tools/scripts/check_prose.py draft.md
 ```
 
+## UI check
+
+When the work is a user interface, flag the mechanical tells in the source you are shipping. The script does not edit the file, and it is not a hook.
+
+```bash
+python3 ai-coding-tools/scripts/check_ui.py src/pages/index.astro
+```
+
 ## Tests
 
 ```bash

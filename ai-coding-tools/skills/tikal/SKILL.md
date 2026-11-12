@@ -1,6 +1,6 @@
 ---
 name: tikal
-description: Load one Tikal process by id when another skill or the user names it. Process ids are code-review, git, refactoring, benchmarking, prose, design-principles, rules-of-engagement, programmer-mindset, and htdd-gate.
+description: Load one Tikal process by id when another skill or the user names it. Process ids are code-review, git, refactoring, benchmarking, prose, ui, design-principles, rules-of-engagement, programmer-mindset, and htdd-gate.
 disable-model-invocation: true
 ---
 
@@ -20,10 +20,12 @@ Run that script with `python3` and the process id. Read only the paths it prints
 
 ## Process ids
 
-On-demand workflows: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`.
+On-demand workflows: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`.
 
 Also callable by id: `design-principles`, `rules-of-engagement`, `programmer-mindset`, `htdd-gate`.
 
 `code-review` also prints design principles and the active stack review files. When the project has no types, the output says `stacks: none`. Do not open other stacks.
+
+`ui` also prints the prose process. Interface copy follows that file.
 
 Follow the files the resolver prints.

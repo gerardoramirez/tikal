@@ -88,6 +88,14 @@ Before an agent commit, check the paths. The script refuses unsafe paths. It doe
 python3 ai-coding-tools/scripts/commit_paths_ok.py --root . -- tikal.yaml tikal.project.md
 ```
 
+## Prose check
+
+When a draft is user-facing prose, flag the mechanical tells. The script does not edit the file, and it is not a hook.
+
+```bash
+python3 ai-coding-tools/scripts/check_prose.py draft.md
+```
+
 ## Tests
 
 ```bash

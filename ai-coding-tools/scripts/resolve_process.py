@@ -34,6 +34,7 @@ PROCESS_SPECS: tuple[tuple[str, dict], ...] = (
     ("git", {"file": "processes/git.md"}),
     ("refactoring", {"file": "processes/refactoring.md"}),
     ("benchmarking", {"file": "processes/benchmarking.md"}),
+    ("prose", {"file": "processes/prose.md"}),
     ("design-principles", {"file": "processes/design-principles.md"}),
     ("rules-of-engagement", {"file": "processes/rules-of-engagement.md"}),
     ("programmer-mindset", {"file": "processes/programmer-mindset.md"}),

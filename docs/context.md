@@ -39,7 +39,7 @@ consumer repo
         └── astro/             # implies typescript
 ```
 
-What sits above `ai-coding-tools/` is the project. What sits inside it ships with the submodule or the symlink. Optional workflows — refactoring, benchmarking, git, and code review — open only when that work is happening. The always-on philosophy is in [Principles](principles.md).
+What sits above `ai-coding-tools/` is the project. What sits inside it ships with the submodule or the symlink. Optional workflows — refactoring, benchmarking, git, code review, and prose — open only when that work is happening. The always-on philosophy is in [Principles](principles.md).
 
 Cursor cannot hide a rule file from a YAML file at session start. The portable mechanism, for Claude, Cursor, Copilot, and Windsurf, is the small router plus stack files opened on demand. Optional Cursor glob rules, such as `**/*.dart`, are templates copied into the consuming project so a Flutter review attaches when Dart files are in play.
 

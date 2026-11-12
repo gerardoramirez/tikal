@@ -27,6 +27,7 @@ FEATURE_SKILLS = {
     "tikal-git": "git",
     "tikal-refactor": "refactoring",
     "tikal-benchmark": "benchmarking",
+    "tikal-prose": "prose",
 }
 
 

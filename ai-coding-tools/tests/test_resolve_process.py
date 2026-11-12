@@ -26,6 +26,7 @@ def _toolkit(root: Path) -> Path:
         "git.md",
         "refactoring.md",
         "benchmarking.md",
+        "prose.md",
         "rules-of-engagement.md",
         "programmer-mindset.md",
         "htdd-gate.md",

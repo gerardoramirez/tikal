@@ -39,6 +39,7 @@ Optional process files — open only when the user is doing that work:
 - `ai-coding-tools/processes/benchmarking.md` — speed work
 - `ai-coding-tools/processes/git.md` — commit only when the user asked. When `project.auto_commit_message` is true, open this path at the end of a task that changed files and print one copy-paste line under `## Proposed commit message`: `git commit -m "why this change exists"`. The file lives on the `ai-coding-tools` link. Open that path even when a search of the app repo does not list it. Do not commit unless the user asked. The flag does not print the message by itself. A stop hook is the backup, and only after one of these is registered: `.cursor/hooks.json`, a Claude `Stop` entry, or `.codex/hooks.json`. `init_project.py` does not add that registration. The hook files for each host are in `docs/commits.md`.
 - `ai-coding-tools/processes/code-review.md` — open when the task is a review; leave closed for ordinary edits
+- `ai-coding-tools/processes/prose.md` — open when writing user-facing prose (docs, release notes, in-app copy, posts). Leave it closed for code, comments, and commit messages.
 
 A skill can open one process by id without loading this router. From a project that links this toolkit, run `python3 ai-coding-tools/scripts/resolve_process.py <id>`. `TIKAL_HOME` and `~/.tikal` are the other places that script looks. The contract is `docs/skills.md`. Calling a process does not replace this router.
 

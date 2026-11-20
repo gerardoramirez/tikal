@@ -24,6 +24,7 @@ class ResolveStackTests(unittest.TestCase):
         self.assertEqual(result["name"], "tikal")
         self.assertEqual(result["code_reviews"], "code-reviews")
         self.assertFalse(result["auto_commit_message"])
+        self.assertFalse(result["personal"])
 
     def test_resolve_stack__tikal_yaml_lists_flutter__returns_flutter(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -85,6 +86,58 @@ class ResolveStackTests(unittest.TestCase):
             result = resolve_stack.resolve(root)
 
         self.assertEqual(result["code_reviews"], "code-reviews")
+
+    def test_resolve_stack__personal__is_opt_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(
+                root / "tikal.yaml",
+                "project:\n  name: app\n  types: []\n  personal: true\n",
+            )
+            result = resolve_stack.resolve(root)
+            rendered = resolve_stack.format_human(result)
+
+        self.assertTrue(result["personal"])
+        self.assertIn("personal: true\n", rendered)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(
+                root / "tikal.yaml",
+                "project:\n  name: app\n  types: []\n  personal: false\n",
+            )
+            result = resolve_stack.resolve(root)
+            rendered = resolve_stack.format_human(result)
+
+        self.assertFalse(result["personal"])
+        self.assertNotIn("personal:", rendered)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root / "tikal.yaml", "project:\n  name: app\n  types: []\n")
+            result = resolve_stack.resolve(root)
+
+        self.assertFalse(result["personal"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(
+                root / "tikal.json",
+                json.dumps({"project": {"name": "api", "types": [], "personal": True}}),
+            )
+            result = resolve_stack.resolve(root)
+
+        self.assertTrue(result["personal"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(
+                root / "tikal.json",
+                json.dumps({"project": {"name": "api", "types": [], "personal": "false"}}),
+            )
+            result = resolve_stack.resolve(root)
+
+        self.assertFalse(result["personal"])
 
     def test_resolve_stack__auto_commit_message__is_opt_in(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -299,6 +352,26 @@ class ResolveStackTests(unittest.TestCase):
         self.assertIn("Software Design Principles", text)
         self.assertIn("processes/programmer-mindset.md", text)
         self.assertNotIn("Balance competing ideas", text)
+
+    def test_resolve_stack__python_project_marker__detects_python(self):
+        for filename in ("pyproject.toml", "requirements.txt", "setup.py"):
+            with self.subTest(filename=filename):
+                with tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    _write(root / filename, "\n")
+                    result = resolve_stack.resolve(root)
+
+                self.assertEqual(result["types"], ["python"])
+                self.assertEqual(result["source"], "detect")
+
+    def test_resolve_stack__python_file_alone__returns_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root / "tool.py", "print('hi')\n")
+            result = resolve_stack.resolve(root)
+
+        self.assertEqual(result["types"], [])
+        self.assertEqual(result["source"], "none")
 
     def test_programmer_mindset__lives_under_processes(self):
         path = Path(__file__).resolve().parent.parent / "processes" / "programmer-mindset.md"

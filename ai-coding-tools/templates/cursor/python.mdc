@@ -1,0 +1,11 @@
+---
+description: Python review. Attach when Python files are in play
+globs: **/*.py
+alwaysApply: false
+---
+
+This project enables the Python stack (`tikal.yaml` → `project.types`).
+
+Follow @ai-coding-tools/stacks/python/index.md. Use the review checklist
+in @ai-coding-tools/stacks/python/review.md when analyzing or changing
+Python. Run the repo's tests after edits.

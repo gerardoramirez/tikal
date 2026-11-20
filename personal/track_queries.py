@@ -8,7 +8,7 @@ Parses Claude Code logs to extract:
 - Token counts (actual if available, estimated via hybrid heuristic otherwise)
 - Cost (using Claude Opus 4.5 pricing)
 
-Output: .ai-data/query_log.csv
+Output: personal/.ai-data/query_log.csv
 
 TOKEN ESTIMATION HEURISTIC (Hybrid Approach)
 ============================================
@@ -62,8 +62,7 @@ STATS_FILE = CLAUDE_DIR / "stats-cache.json"
 CONFIG_FILE = CLAUDE_DIR / ".claude.json"
 DEBUG_DIR = CLAUDE_DIR / "debug"
 
-PROJECT_DIR = Path(__file__).parent.parent
-OUTPUT_DIR = PROJECT_DIR / ".ai-data"
+OUTPUT_DIR = Path(__file__).resolve().parent / ".ai-data"
 OUTPUT_CSV = OUTPUT_DIR / "query_log.csv"
 LAST_PROCESSED_FILE = OUTPUT_DIR / ".last_processed"
 

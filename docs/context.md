@@ -13,11 +13,13 @@ flowchart TD
   ts[stacks/typescript]
   astro[stacks/astro]
   flutter[stacks/flutter]
+  pyStack[stacks/python]
   yaml --> expand
   expand -->|"astro"| ts
   expand -->|"astro"| astro
   expand -->|"typescript only"| ts
   expand -->|"flutter"| flutter
+  expand -->|"python"| pyStack
 ```
 
 The diagram hides the file choice. A session does not decide which stack docs to open. The expanded type list is the whole decision. When the config is missing, marker detection fills it in; [Usage](usage.md) lists the markers.
@@ -30,13 +32,15 @@ consumer repo
 ├── tikal.project.md           # this repo's overview
 ├── plans/                     # this repo's implementation plans
 ├── docs/                      # these pages; agents do not load them
-├── CLAUDE.md / .cursor/rules  # thin: read tikal.yaml, then the router
+├── AGENTS.md / CLAUDE.md / .cursor/rules  # thin: read tikal.yaml, then the router
 └── ai-coding-tools/
     ├── processes/             # router and stack-agnostic workflows
     └── stacks/
         ├── flutter/           # loaded only if types includes flutter
         ├── typescript/        # listed, or implied by astro
-        └── astro/             # implies typescript
+        ├── astro/             # implies typescript
+        ├── python/            # loaded only if types includes python
+        └── _template/         # copy when adding a stack; not a type
 ```
 
 What sits above `ai-coding-tools/` is the project. What sits inside it ships with the submodule or the symlink. Optional workflows — refactoring, benchmarking, git, code review, prose, and ui — open only when that work is happening. The always-on philosophy is in [Principles](principles.md).

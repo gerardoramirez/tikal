@@ -8,7 +8,7 @@ code. It is not a review checklist. Judge a diff against
 
 | Doc | Job |
 |---|---|
-| `processes/rules-of-engagement.md` | Collaboration, naming, comments, tests, errors, plans |
+| `processes/rules-of-engagement.md` | Naming, comments, tests, errors, plans |
 | `processes/programmer-mindset.md` (this file) | How the programmer thinks |
 | `processes/design-principles.md` | Modules, interfaces, complexity, change |
 | `stacks/<type>/` | Framework and language conventions |

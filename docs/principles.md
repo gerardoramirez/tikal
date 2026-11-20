@@ -15,10 +15,11 @@ agent entrypoints (thin)
                             ├── processes/design-principles.md     how we shape modules
                             └── stacks/<type>/                     if listed
 
-optional: refactoring.md, benchmarking.md, git.md, code-review.md, prose.md, ui.md
+optional: personal-overlay.md when project.personal is true
+          refactoring.md, benchmarking.md, git.md, code-review.md, prose.md, ui.md
 ```
 
-`rules-of-engagement.md` covers collaboration, naming, comments, tests, errors, and plans. `programmer-mindset.md` covers the stance the programmer takes toward a task. `design-principles.md` covers complexity, modules, interfaces, and change. Each one states its job. None of them restates the others.
+`rules-of-engagement.md` covers naming, comments, tests, errors, and plans. `personal-overlay.md` is a collaboration voice and loads only when `project.personal` is true. `programmer-mindset.md` covers the stance the programmer takes toward a task. `design-principles.md` covers complexity, modules, interfaces, and change. Each one states its job. None of them restates the others.
 
 `design-principles.md` is stack-agnostic. Language and framework layout live in `stacks/<type>/architecture.md`. When a stack doc and the principles disagree on a framework idiom, follow the stack. An idiom that explodes complexity, or that leaks internals across a module boundary, loses to the principles.
 

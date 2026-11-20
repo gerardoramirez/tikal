@@ -10,7 +10,7 @@ design in every stack.
 
 | Doc | Job |
 |---|---|
-| `processes/rules-of-engagement.md` | Collaboration, naming, comments, tests, errors, plans |
+| `processes/rules-of-engagement.md` | Naming, comments, tests, errors, plans |
 | `processes/programmer-mindset.md` | How the programmer thinks |
 | `processes/design-principles.md` (this file) | Modules, interfaces, complexity, change |
 | `stacks/<type>/` | Framework and language conventions |

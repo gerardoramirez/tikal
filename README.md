@@ -25,6 +25,7 @@ The pages under `docs/` hold the usage and the graph for each feature. Agents do
 - [Principles](docs/principles.md)
 - [Commits](docs/commits.md)
 - [Skills](docs/skills.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 

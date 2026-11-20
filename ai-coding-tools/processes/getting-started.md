@@ -13,6 +13,8 @@ Load only the docs that match this repository. Do not open other stacks.
    - `pubspec.yaml` with a top-level `flutter:` key → `flutter`
    - `astro.config.mjs` / `.ts` / `.js` → `astro` (implies `typescript`)
    - `tsconfig.json` → `typescript`
+   - `pyproject.toml`, `requirements.txt`, or `setup.py` → `python`
+   - a lone `.py` file does not select Python
    - otherwise no stack — ask the user to add `tikal.yaml`
 
 ## 2. Load these files — and only these
@@ -20,7 +22,8 @@ Load only the docs that match this repository. Do not open other stacks.
 | File | When |
 |---|---|
 | `tikal.project.md` | If it exists. Project-specific overview (commands, layout, architecture). |
-| `ai-coding-tools/processes/rules-of-engagement.md` | Always. Communication and code-style guardrails. |
+| `ai-coding-tools/processes/rules-of-engagement.md` | Always. Naming, comments, tests, errors, and plans. |
+| `ai-coding-tools/processes/personal-overlay.md` | Only when `resolve_stack.py` prints `personal: true`. |
 | `ai-coding-tools/processes/programmer-mindset.md` | Always. How the programmer thinks. |
 | `ai-coding-tools/processes/design-principles.md` | Always. Shared philosophy for shaping modules and APIs. |
 | `ai-coding-tools/stacks/<type>/index.md` then the files it lists | For **each** type in the **expanded** list that has a stack directory. |
@@ -37,7 +40,7 @@ Optional process files — open only when the user is doing that work:
 
 - `ai-coding-tools/processes/refactoring.md` — production TDD refactor
 - `ai-coding-tools/processes/benchmarking.md` — speed work
-- `ai-coding-tools/processes/git.md` — commit only when the user asked. When `project.auto_commit_message` is true, open this path at the end of a task that changed files and print one copy-paste line under `## Proposed commit message`: `git commit -m "why this change exists"`. The file lives on the `ai-coding-tools` link. Open that path even when a search of the app repo does not list it. Do not commit unless the user asked. The flag does not print the message by itself. A stop hook is the backup, and only after one of these is registered: `.cursor/hooks.json`, a Claude `Stop` entry, or `.codex/hooks.json`. `init_project.py` does not add that registration. The hook files for each host are in `docs/commits.md`.
+- `ai-coding-tools/processes/git.md` — open when the user asked to commit, or when `project.auto_commit_message` is on at the end of a task that changed files. Hook registration is in `docs/commits.md`.
 - `ai-coding-tools/processes/code-review.md` — open when the task is a review; leave closed for ordinary edits
 - `ai-coding-tools/processes/prose.md` — open when writing user-facing prose (docs, release notes, in-app copy, posts). Leave it closed for code, comments, and commit messages.
 - `ai-coding-tools/processes/ui.md` — open when building or reviewing a user interface. Leave it closed for ordinary edits that do not change the interface. It also reads `processes/prose.md` for the copy.
@@ -46,8 +49,8 @@ A skill can open one process by id without loading this router. From a project t
 
 Human Truth Driven Design — only when the consuming repo has the file:
 
-- `docs/htdd/AGENTS.md` — if this file exists at the repository root, read it before implementation. It is that project's HTDD operating rules. If it does not exist, skip it. Do not infer HTDD rules, milestone folders, or product language.
-- If `docs/htdd/MILESTONES/` exists, read `docs/htdd/MILESTONES/CURRENT.md` and only the folder it names. If `AGENTS.md` names a different milestone folder, or tells you to sort `MILESTONES/`, stop. Say the agent instructions are stale. Do not infer the governing milestone from folder numbers.
+- `docs/htdd/AGENTS.md` — if this path exists in the product repository, read it before implementation. It is that project's HTDD operating rules. It is not the root `AGENTS.md` entrypoint, and the root entrypoint does not open this gate. If `docs/htdd/AGENTS.md` does not exist, skip it. Do not infer HTDD rules, milestone folders, or product language.
+- If `docs/htdd/MILESTONES/` exists, read `docs/htdd/MILESTONES/CURRENT.md` and only the folder it names. If `docs/htdd/AGENTS.md` names a different milestone folder, or tells you to sort `MILESTONES/`, stop. Say the agent instructions are stale. Do not infer the governing milestone from folder numbers.
 - `ai-coding-tools/processes/htdd-gate.md` — load only when `docs/htdd/AGENTS.md` exists, before any implementation.
 
 If the diff touches `firebase/functions`, `firestore.rules`, or
@@ -62,8 +65,9 @@ when `ai-coding-tools/stacks/flutter/review.md` was not loaded.
 python3 ai-coding-tools/scripts/init_project.py --type flutter
 python3 ai-coding-tools/scripts/init_project.py --type astro
 python3 ai-coding-tools/scripts/init_project.py --type typescript
+python3 ai-coding-tools/scripts/init_project.py --type python
 ```
 
 That writes `tikal.yaml`, copies `tikal.project.md` from the template, and
-installs agent entrypoints. `--type astro` writes `astro` only; resolve
+installs agent entrypoints, including `AGENTS.md`. `--type astro` writes `astro` only; resolve
 expands it to TypeScript + Astro. Fill in `tikal.project.md` for this repo.

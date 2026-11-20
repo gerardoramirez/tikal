@@ -31,9 +31,10 @@ Leave the local symlink out of the app’s commits.
 python3 ai-coding-tools/scripts/init_project.py --type flutter
 python3 ai-coding-tools/scripts/init_project.py --type astro
 python3 ai-coding-tools/scripts/init_project.py --type typescript
+python3 ai-coding-tools/scripts/init_project.py --type python
 ```
 
-`init_project.py` writes `tikal.yaml` at the app root, copies `tikal.project.md` from the template, and installs thin entrypoints for Claude, Cursor, Copilot, and Windsurf. Repeat `--type` to enable more than one stack. Existing files stay as they are.
+`init_project.py` writes `tikal.yaml` at the app root, copies `tikal.project.md` from the template, and installs thin entrypoints: `AGENTS.md`, Claude, Cursor, Copilot, and Windsurf. Repeat `--type` to enable more than one stack. Existing files stay as they are.
 
 `--type astro` writes `astro` only. Resolution expands that to TypeScript, then Astro, and the init step copies both Cursor glob rules. Fill in that app’s `tikal.project.md`.
 
@@ -50,9 +51,10 @@ project:
     - astro
   # code_reviews: code-reviews   # optional, relative to this workspace
   # auto_commit_message: true    # optional; propose a message, do not commit
+  # personal: true               # optional; also open processes/personal-overlay.md
 ```
 
-`project.types` is the allow-list. Known types are `flutter`, `typescript`, and `astro`. `code_reviews` is the relative directory for review write-ups. `auto_commit_message` asks for a proposed message after a turn that changed files. The flag is off when it is absent. See [Commits](commits.md).
+`project.types` is the allow-list. Known types are `flutter`, `typescript`, `astro`, and `python`. `code_reviews` is the relative directory for review write-ups. `auto_commit_message` asks for a proposed message after a turn that changed files. The flag is off when it is absent. See [Commits](commits.md). `personal` loads `processes/personal-overlay.md`. It is off when it is absent.
 
 This repository is the framework. Its `tikal.yaml` keeps `types` empty, so application stacks stay out of toolkit work.
 
@@ -61,6 +63,7 @@ When `tikal.yaml` is missing, Tikal infers a type from markers:
 - `pubspec.yaml` with a top-level `flutter:` key → `flutter`
 - `astro.config.mjs`, `.ts`, or `.js` → `astro`, which implies `typescript`
 - `tsconfig.json` → `typescript`
+- `pyproject.toml`, `requirements.txt`, or `setup.py` → `python` (a lone `.py` file does not select Python)
 
 Confirm the expanded list:
 
@@ -70,15 +73,15 @@ python3 ai-coding-tools/scripts/resolve_stack.py
 
 ## Where a fact belongs
 
-Put an app’s commands, layout, and architecture in that app’s `tikal.project.md`. Put implementation plans in `plans/` at the app root. Edit `processes/rules-of-engagement.md` for collaboration, comments, and test naming. Edit `processes/programmer-mindset.md` for how the programmer thinks. Edit `processes/design-principles.md` for modules and interfaces.
+Put an app’s commands, layout, and architecture in that app’s `tikal.project.md`. Put implementation plans in `plans/` at the app root. Edit `processes/rules-of-engagement.md` for naming, comments, and test naming. Edit `processes/personal-overlay.md` for a personal collaboration voice, and set `project.personal: true` before it loads. Edit `processes/programmer-mindset.md` for how the programmer thinks. Edit `processes/design-principles.md` for modules and interfaces.
 
-Add a stack as `ai-coding-tools/stacks/<type>/` with an `index.md` and focused docs. Register it in `scripts/resolve_stack.py` and `scripts/init_project.py`, and list it in the app’s `tikal.yaml`. The stack directory notes are in [stacks/README.md](../ai-coding-tools/stacks/README.md).
+Copy `ai-coding-tools/stacks/_template/` to `ai-coding-tools/stacks/<type>/` and replace the placeholders. Register the type in `scripts/resolve_stack.py` and `scripts/init_project.py`, and list it in the app’s `tikal.yaml`. The stack directory notes are in [stacks/README.md](../ai-coding-tools/stacks/README.md).
 
 App plans, overviews, and secrets stay out of `ai-coding-tools/`.
 
 ## Human Truth Driven Design
 
-Tikal uses [Human Truth Driven Design](https://github.com/gerardoramirez/human-truth-driven-design) when a product already has the method. Tikal does not ship it. If `docs/htdd/AGENTS.md` exists, agents read it and `processes/htdd-gate.md` before implementation, then `docs/htdd/MILESTONES/CURRENT.md` when that milestones directory exists. Absent files stay unread.
+Tikal uses [Human Truth Driven Design](https://github.com/gerardoramirez/human-truth-driven-design) when a product already has the method. Tikal does not ship it. If `docs/htdd/AGENTS.md` exists, agents read it and `processes/htdd-gate.md` before implementation, then `docs/htdd/MILESTONES/CURRENT.md` when that milestones directory exists. That path is the product's HTDD rules. The root `AGENTS.md` is the toolkit entrypoint and does not open the gate. Absent files stay unread.
 
 ## Path check
 
@@ -112,7 +115,7 @@ python3 -m unittest discover -s ai-coding-tools/tests -v
 
 ## Optional session hooks
 
-Two scripts sit beside the work and stay quiet about git. `check_file_changes.py` reloads instructions when process files change, and only for stacks the project has active. `save_session_summary.py` writes a local summary under `ai-coding-tools/context/`.
+Two scripts sit beside the work and stay quiet about git. `check_file_changes.py` reloads instructions when process files change, and only for stacks the project has active. `save_session_summary.py` writes a local summary under `ai-coding-tools/context/`. The summary contains the conversation, including pasted secrets. That directory is gitignored.
 
 For Claude Code, add this to `~/.claude/settings.json` or the project settings:
 

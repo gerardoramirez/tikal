@@ -4,7 +4,7 @@ project:
   name: my_app
   types:
     - astro
-    # or: flutter | typescript
+    # or: flutter | typescript | python
     # astro always loads the typescript stack as well
   # Optional. Relative directory for code-review write-ups in this workspace.
   # code_reviews: code-reviews

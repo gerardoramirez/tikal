@@ -1,6 +1,12 @@
 # macOS
 .DS_Store
 
+# JetBrains
+.idea/
+
+# Local query log from personal/track_queries.py
+personal/.ai-data/
+
 # Python
 __pycache__/
 *.py[cod]

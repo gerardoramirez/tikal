@@ -1,6 +1,6 @@
 # HTDD gate
 
-Open this file only when `docs/htdd/AGENTS.md` exists at the repository root. Read it before any implementation. Leave it closed when that file is absent.
+Open this file only when `docs/htdd/AGENTS.md` exists in the product repository. Read that file before any implementation. Leave this gate closed when that path is absent. The root `AGENTS.md` is the toolkit entrypoint and does not open this gate.
 
 Follow `docs/htdd/AGENTS.md` and `docs/htdd/MILESTONES/CURRENT.md` in the product repository. This file is the gate. It is not the method.
 

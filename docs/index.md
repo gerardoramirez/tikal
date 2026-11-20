@@ -2,7 +2,7 @@
 
 An agent that loads every instruction it might someday need spends its attention on the wrong project. Tikal keeps that set small. A thin entrypoint points at one router, `processes/getting-started.md`. The router names the files for this repository and leaves the rest closed.
 
-A **stack** is the instruction pack for one project type. Flutter, TypeScript, and Astro each have one. The router opens a stack only when this repository lists that type.
+A **stack** is the instruction pack for one project type. Flutter, TypeScript, Astro, and Python each have one. The router opens a stack only when this repository lists that type.
 
 These pages are for people. Agents do not load `docs/`. The working copy of a workflow stays in `ai-coding-tools/processes/` and `ai-coding-tools/stacks/`.
 

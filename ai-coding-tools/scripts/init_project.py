@@ -14,7 +14,7 @@ import sys
 
 from resolve_stack import expand_types
 
-KNOWN_STACKS = ("flutter", "typescript", "astro")
+KNOWN_STACKS = ("flutter", "typescript", "astro", "python")
 
 TEMPLATE_DIR = pathlib.Path(__file__).resolve().parent.parent / "templates"
 PROCESSES_DIR = pathlib.Path(__file__).resolve().parent.parent / "processes"
@@ -50,12 +50,24 @@ def tikal_yaml(name: str, types: list[str]) -> str:
         "  # Optional. When true, agents propose one commit message after\n"
         "  # work that leaves the tree dirty. They still do not commit.\n"
         "  # auto_commit_message: true\n"
+        "  # Optional. When true, agents also open processes/personal-overlay.md.\n"
+        "  # personal: true\n"
     )
 
 
 def claude_md() -> str:
     return (
         "# CLAUDE.md\n\n"
+        "Read `tikal.yaml` at the repository root, then follow "
+        "@ai-coding-tools/processes/getting-started.md. "
+        "Load only the stack directories listed in `project.types` "
+        "and that type's implied bases (`astro` always loads `typescript`).\n"
+    )
+
+
+def agents_md() -> str:
+    return (
+        "# AGENTS.md\n\n"
         "Read `tikal.yaml` at the repository root, then follow "
         "@ai-coding-tools/processes/getting-started.md. "
         "Load only the stack directories listed in `project.types` "
@@ -130,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         actions.append(copy_if_missing(overview_src, root / "tikal.project.md"))
 
     actions.append(write_if_missing(root / "CLAUDE.md", claude_md()))
+    actions.append(write_if_missing(root / "AGENTS.md", agents_md()))
     actions.append(write_if_missing(root / ".github" / "copilot-instructions.md", copilot_md()))
     actions.append(write_if_missing(root / ".windsurfrules", windsurf_rules()))
     actions.append(write_if_missing(root / ".cursor" / "rules" / "tikal.mdc", cursor_router_mdc()))

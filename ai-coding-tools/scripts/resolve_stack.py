@@ -33,6 +33,9 @@ STACK_MARKERS = {
     "astro": {
         "any_files": ("astro.config.mjs", "astro.config.ts", "astro.config.js"),
     },
+    "python": {
+        "any_files": ("pyproject.toml", "requirements.txt", "setup.py"),
+    },
 }
 
 # Implied bases are inserted before the declaring type.
@@ -124,6 +127,7 @@ def parse_simple_project_yaml(text: str) -> dict:
     name = ""
     code_reviews = ""
     auto_commit_message = False
+    personal = False
     types: list[str] | None = None
     in_project = False
     in_types = False
@@ -174,6 +178,10 @@ def parse_simple_project_yaml(text: str) -> dict:
             auto_commit_message = _parse_bool(stripped[len("auto_commit_message:") :])
             continue
 
+        if stripped.startswith("personal:"):
+            personal = _parse_bool(stripped[len("personal:") :])
+            continue
+
         if stripped.startswith("types:"):
             rest = stripped[len("types:") :].strip()
             if rest:
@@ -189,6 +197,7 @@ def parse_simple_project_yaml(text: str) -> dict:
         "types": types if types is not None else [],
         "code_reviews": code_reviews,
         "auto_commit_message": auto_commit_message,
+        "personal": personal,
     }
 
 
@@ -205,6 +214,7 @@ def load_config(path: pathlib.Path) -> dict:
             "types": list(types),
             "code_reviews": project.get("code_reviews", "") or "",
             "auto_commit_message": _coerce_bool(project.get("auto_commit_message", False)),
+            "personal": _coerce_bool(project.get("personal", False)),
         }
     return parse_simple_project_yaml(text)
 
@@ -269,12 +279,14 @@ def resolve(root: pathlib.Path | None = None) -> dict:
         name = parsed.get("name", "")
         code_reviews = parsed.get("code_reviews", "") or ""
         auto_commit_message = bool(parsed.get("auto_commit_message", False))
+        personal = bool(parsed.get("personal", False))
     else:
         types = detect_types(root)
         source = "detect" if types else "none"
         name = ""
         code_reviews = ""
         auto_commit_message = False
+        personal = False
         config_path = None
 
     overview = root / PROJECT_OVERVIEW_NAME
@@ -286,6 +298,7 @@ def resolve(root: pathlib.Path | None = None) -> dict:
         "types": types,
         "code_reviews": code_reviews,
         "auto_commit_message": auto_commit_message,
+        "personal": personal,
         "source": source,
         "config_path": str(config_path.relative_to(root)) if config_path else None,
         "project_overview": PROJECT_OVERVIEW_NAME if overview.is_file() else None,
@@ -313,6 +326,8 @@ def format_human(result: dict) -> str:
         lines.append(f"code_reviews: {result['code_reviews']}")
     if result.get("auto_commit_message"):
         lines.append("auto_commit_message: true")
+    if result.get("personal"):
+        lines.append("personal: true")
     if result["config_path"]:
         lines.append(f"config: {result['config_path']}")
     if result["project_overview"]:

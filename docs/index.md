@@ -13,5 +13,6 @@ The [README](../README.md) is the executive summary. Read the pages below for th
 3. [Principles](principles.md) — the philosophy loaded on every session, and why the entrypoints stay thin.
 4. [Commits](commits.md) — when a commit happens, and when the agent only proposes a message.
 5. [Skills](skills.md) — how a skill opens one process by id.
+6. [Project brief](project-brief.md) — how a product idea becomes a first launch before code.
 
 When a feature arrives, add a short page here and put its graph on that page. Leave the README as the summary.

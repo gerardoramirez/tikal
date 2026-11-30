@@ -16,7 +16,7 @@ agent entrypoints (thin)
                             └── stacks/<type>/                     if listed
 
 optional: personal-overlay.md when project.personal is true
-          refactoring.md, benchmarking.md, git.md, code-review.md, prose.md, ui.md
+          refactoring.md, benchmarking.md, git.md, code-review.md, prose.md, ui.md, project-brief.md
 ```
 
 `rules-of-engagement.md` covers naming, comments, tests, errors, and plans. `personal-overlay.md` is a collaboration voice and loads only when `project.personal` is true. `programmer-mindset.md` covers the stance the programmer takes toward a task. `design-principles.md` covers complexity, modules, interfaces, and change. Each one states its job. None of them restates the others.

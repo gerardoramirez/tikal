@@ -19,6 +19,7 @@ FEATURE_SKILLS = (
     "tikal-benchmark",
     "tikal-prose",
     "tikal-ui",
+    "tikal-project-brief",
 )
 KNOWN_SKILLS = (INDEX_SKILL, *FEATURE_SKILLS)
 HOSTS = (

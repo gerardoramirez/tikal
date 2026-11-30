@@ -24,7 +24,7 @@ Calling a process does not replace the router. A project that already uses the r
 python3 ai-coding-tools/scripts/resolve_process.py code-review
 ```
 
-On-demand ids, also shipped as skills: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`.
+On-demand ids, also shipped as skills: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`, `project-brief`.
 
 Callable by id, and not installed as skills: `design-principles`, `rules-of-engagement`, `programmer-mindset`, `htdd-gate`. A project that uses the router already loads the first three.
 

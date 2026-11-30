@@ -44,6 +44,7 @@ Optional process files — open only when the user is doing that work:
 - `ai-coding-tools/processes/code-review.md` — open when the task is a review; leave closed for ordinary edits
 - `ai-coding-tools/processes/prose.md` — open when writing user-facing prose (docs, release notes, in-app copy, posts). Leave it closed for code, comments, and commit messages.
 - `ai-coding-tools/processes/ui.md` — open when building or reviewing a user interface. Leave it closed for ordinary edits that do not change the interface. It also reads `processes/prose.md` for the copy.
+- `ai-coding-tools/processes/project-brief.md` — open when a product idea, pitch, or project prompt has to become a build. Leave it closed for ordinary edits in a repo whose scope is already written down.
 
 A skill can open one process by id without loading this router. From a project that links this toolkit, run `python3 ai-coding-tools/scripts/resolve_process.py <id>`. `TIKAL_HOME` and `~/.tikal` are the other places that script looks. The contract is `docs/skills.md`. Calling a process does not replace this router.
 

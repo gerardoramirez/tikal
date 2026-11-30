@@ -42,6 +42,7 @@ PROCESS_SPECS: tuple[tuple[str, dict], ...] = (
             "also": ("processes/prose.md",),
         },
     ),
+    ("project-brief", {"file": "processes/project-brief.md"}),
     ("design-principles", {"file": "processes/design-principles.md"}),
     ("rules-of-engagement", {"file": "processes/rules-of-engagement.md"}),
     ("programmer-mindset", {"file": "processes/programmer-mindset.md"}),

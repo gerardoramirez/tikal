@@ -73,7 +73,7 @@ python3 ai-coding-tools/scripts/resolve_stack.py
 
 ## Where a fact belongs
 
-Put an app’s commands, layout, and architecture in that app’s `tikal.project.md`. Put implementation plans in `plans/` at the app root. Edit `processes/rules-of-engagement.md` for naming, comments, and test naming. Edit `processes/personal-overlay.md` for a personal collaboration voice, and set `project.personal: true` before it loads. Edit `processes/programmer-mindset.md` for how the programmer thinks. Edit `processes/design-principles.md` for modules and interfaces.
+Put an app’s commands, layout, and architecture in that app’s `tikal.project.md`. Put implementation plans in `plans/` at the app root. A product idea that still has to be scoped goes through the [project brief](project-brief.md), and the brief is `plans/<name>-brief.md`. Edit `processes/rules-of-engagement.md` for naming, comments, and test naming. Edit `processes/personal-overlay.md` for a personal collaboration voice, and set `project.personal: true` before it loads. Edit `processes/programmer-mindset.md` for how the programmer thinks. Edit `processes/design-principles.md` for modules and interfaces.
 
 Copy `ai-coding-tools/stacks/_template/` to `ai-coding-tools/stacks/<type>/` and replace the placeholders. Register the type in `scripts/resolve_stack.py` and `scripts/init_project.py`, and list it in the app’s `tikal.yaml`. The stack directory notes are in [stacks/README.md](../ai-coding-tools/stacks/README.md).
 

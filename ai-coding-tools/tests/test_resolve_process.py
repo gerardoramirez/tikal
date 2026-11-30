@@ -28,6 +28,7 @@ def _toolkit(root: Path) -> Path:
         "benchmarking.md",
         "prose.md",
         "ui.md",
+        "project-brief.md",
         "rules-of-engagement.md",
         "programmer-mindset.md",
         "htdd-gate.md",
@@ -220,6 +221,15 @@ class ResolveProcessTests(unittest.TestCase):
 
         relative = [path.relative_to(toolkit).as_posix() for path in result["read"]]
         self.assertEqual(relative, ["processes/ui.md", "processes/prose.md"])
+
+    def test_resolve_process__project_brief__reads_only_that_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            toolkit = _toolkit(project)
+            result = _lookup("project-brief", project)
+
+        relative = [path.relative_to(toolkit).as_posix() for path in result["read"]]
+        self.assertEqual(relative, ["processes/project-brief.md"])
 
     def test_resolve_process__code_review_astro__includes_design_principles_and_expanded_reviews(self):
         with tempfile.TemporaryDirectory() as tmp:

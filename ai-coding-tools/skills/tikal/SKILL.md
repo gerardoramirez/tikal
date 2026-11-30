@@ -1,6 +1,6 @@
 ---
 name: tikal
-description: Load one Tikal process by id when another skill or the user names it. Process ids are code-review, git, refactoring, benchmarking, prose, ui, design-principles, rules-of-engagement, programmer-mindset, and htdd-gate.
+description: Load one Tikal process by id when another skill or the user names it. Process ids are code-review, git, refactoring, benchmarking, prose, ui, project-brief, design-principles, rules-of-engagement, programmer-mindset, and htdd-gate.
 disable-model-invocation: true
 ---
 
@@ -20,7 +20,7 @@ Run that script with `python3` and the process id. Read only the paths it prints
 
 ## Process ids
 
-On-demand workflows: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`.
+On-demand workflows: `code-review`, `git`, `refactoring`, `benchmarking`, `prose`, `ui`, `project-brief`.
 
 Also callable by id: `design-principles`, `rules-of-engagement`, `programmer-mindset`, `htdd-gate`.
 

@@ -29,6 +29,7 @@ FEATURE_SKILLS = {
     "tikal-benchmark": "benchmarking",
     "tikal-prose": "prose",
     "tikal-ui": "ui",
+    "tikal-project-brief": "project-brief",
 }
 
 
